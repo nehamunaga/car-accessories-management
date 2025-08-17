@@ -1,0 +1,580 @@
+// Source code is decompiled from a .class file using FernFlower decompiler.
+package coursework;
+
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Desktop;
+import java.awt.EventQueue;
+import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.HeadlessException;
+import java.awt.Insets;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.io.File;
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.GroupLayout;
+import javax.swing.JButton;
+import javax.swing.JCheckBoxMenuItem;
+import javax.swing.JComboBox;
+import javax.swing.JFileChooser;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JRadioButton;
+import javax.swing.JScrollPane;
+import javax.swing.JTabbedPane;
+import javax.swing.JTable;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+import javax.swing.KeyStroke;
+import javax.swing.OverlayLayout;
+import javax.swing.UIManager;
+import javax.swing.UnsupportedLookAndFeelException;
+import javax.swing.GroupLayout.Alignment;
+import javax.swing.LayoutStyle.ComponentPlacement;
+import javax.swing.table.DefaultTableModel;
+import org.netbeans.lib.awtextra.AbsoluteConstraints;
+import org.netbeans.lib.awtextra.AbsoluteLayout;
+
+public class CAD_Info extends JFrame {
+   private JButton addbtn;
+   private JPanel bodyPanel;
+   private JButton catSrchbtn;
+   private JComboBox<String> category;
+   private JComboBox<String> categorySrch;
+   private JButton clearbtn;
+   private JRadioButton community;
+   private JRadioButton company;
+   private JButton delAllbtn;
+   private JButton delItembtn;
+   private JPanel detailsPanel;
+   private JCheckBoxMenuItem exit;
+   private JPanel formPanel;
+   private JMenu help;
+   private JCheckBoxMenuItem helpmenu;
+   private JRadioButton high;
+   private JTextField idtf;
+   private JFileChooser jFileChooser;
+   private JLabel jLabel1;
+   private JLabel jLabel2;
+   private JLabel jLabel3;
+   private JLabel jLabel4;
+   private JLabel jLabel5;
+   private JLabel jLabel6;
+   private JLabel jLabel7;
+   private JLabel jLabel8;
+   private JLabel jLabel9;
+   private JMenuBar jMenuBar;
+   private JScrollPane jScrollPane1;
+   private JTabbedPane jTabbedPane;
+   private JRadioButton low;
+   private JPanel mainFormPanel;
+   private JRadioButton medium;
+   private JMenu menu;
+   private JTextField nametf;
+   private JRadioButton none;
+   private JCheckBoxMenuItem open;
+   private JTextField priceSrch;
+   private JButton priceSrchbtn;
+   private JTextField pricetf;
+   private JTable table;
+   private JPanel titlePanel;
+   public String acc_name;
+   public Integer acc_id;
+   public Double cost;
+
+   public CAD_Info() {
+      this.initComponents();
+      this.setResizable(false);
+      this.setLocationRelativeTo((Component)null);
+   }
+
+   private int binarySearch(int[] a, int x) {
+      Arrays.sort(a);
+      int size = a.length;
+      int lowIndex = 0;
+      int highIndex = size - 1;
+
+      while(lowIndex <= highIndex) {
+         int mid = (lowIndex + highIndex) / 2;
+         if (a[mid] == x) {
+            return a[mid];
+         }
+
+         if (x > a[mid]) {
+            lowIndex = mid + 1;
+         } else {
+            highIndex = mid - 1;
+         }
+      }
+
+      return -1;
+   }
+
+   private void initComponents() {
+      this.jFileChooser = new JFileChooser();
+      this.bodyPanel = new JPanel();
+      this.jTabbedPane = new JTabbedPane();
+      this.detailsPanel = new JPanel();
+      this.jLabel1 = new JLabel();
+      this.priceSrch = new JTextField();
+      this.priceSrchbtn = new JButton();
+      this.jScrollPane1 = new JScrollPane();
+      this.table = new JTable();
+      this.delItembtn = new JButton();
+      this.delAllbtn = new JButton();
+      this.categorySrch = new JComboBox();
+      this.catSrchbtn = new JButton();
+      this.formPanel = new JPanel();
+      this.mainFormPanel = new JPanel();
+      this.jLabel2 = new JLabel();
+      this.jLabel3 = new JLabel();
+      this.idtf = new JTextField();
+      this.nametf = new JTextField();
+      this.jLabel4 = new JLabel();
+      this.jLabel5 = new JLabel();
+      this.category = new JComboBox();
+      this.jLabel6 = new JLabel();
+      this.company = new JRadioButton();
+      this.community = new JRadioButton();
+      this.none = new JRadioButton();
+      this.jLabel7 = new JLabel();
+      this.high = new JRadioButton();
+      this.low = new JRadioButton();
+      this.medium = new JRadioButton();
+      this.jLabel8 = new JLabel();
+      this.pricetf = new JTextField();
+      this.addbtn = new JButton();
+      this.clearbtn = new JButton();
+      this.titlePanel = new JPanel();
+      this.jLabel9 = new JLabel();
+      this.jMenuBar = new JMenuBar();
+      this.menu = new JMenu();
+      this.open = new JCheckBoxMenuItem();
+      this.exit = new JCheckBoxMenuItem();
+      this.help = new JMenu();
+      this.helpmenu = new JCheckBoxMenuItem();
+      this.setDefaultCloseOperation(3);
+      this.getContentPane().setLayout(new AbsoluteLayout());
+      this.bodyPanel.setLayout(new OverlayLayout(this.bodyPanel));
+      this.jTabbedPane.setFont(new Font("Tahoma", 0, 14));
+      this.detailsPanel.setBackground(new Color(0, 102, 102));
+      this.jLabel1.setBackground(new Color(0, 102, 153));
+      this.jLabel1.setFont(new Font("Tahoma", 1, 24));
+      this.jLabel1.setForeground(new Color(255, 255, 255));
+      this.jLabel1.setText("Car Accessories Details");
+      this.priceSrch.setFont(new Font("Tahoma", 0, 14));
+      this.priceSrchbtn.setFont(new Font("Tahoma", 0, 14));
+      this.priceSrchbtn.setText("Search By Price");
+      this.priceSrchbtn.addActionListener(new 1(this));
+      this.table.setFont(new Font("Tahoma", 0, 12));
+      this.table.setModel(new 2(this, new Object[][]{{new Integer(1), "Bluetooth", "Media", "1000", "medium", "By Company"}, {new Integer(2), "Air freshner", "Ambience", "1500", "medium", "None"}, {new Integer(3), "Air bags", "Comfort", "13000", "high", "None"}, {new Integer(4), "USB charger", "Media", "500", "low", "By Commmunity"}, {new Integer(5), "Seat cover", "Interior", "6000", "high", "None"}, {new Integer(6), "Floor mats", "Interior", "1000", "medium", "By Company"}, {new Integer(7), "Sun roof", "Ambience", "3000", "medium", "By Company"}, {new Integer(8), "Emergency supply", "Comfort", "1200", "medium", "None"}, {new Integer(9), "Lighting", "Ambience", "1500", "medium", "None"}, {new Integer(10), "Seat design", "Comfort", "10000", "high", "None"}, {new Integer(11), "Armrest", "Comfort", "700", "low", "None"}, {new Integer(12), "Mobile holder", "Interior", "650", "low", "None"}}, new String[]{"Accessory ID", "Accessory Name", "Category", "Price", "Price Range", "Recommendation"}));
+      this.table.setShowGrid(true);
+      this.table.setSurrendersFocusOnKeystroke(true);
+      this.jScrollPane1.setViewportView(this.table);
+      this.delItembtn.setFont(new Font("Tahoma", 0, 14));
+      this.delItembtn.setText("Delete item");
+      this.delItembtn.addActionListener(new 3(this));
+      this.delAllbtn.setFont(new Font("Tahoma", 0, 14));
+      this.delAllbtn.setText("Delete all");
+      this.delAllbtn.addActionListener(new 4(this));
+      this.categorySrch.setFont(new Font("Tahoma", 0, 14));
+      this.categorySrch.setModel(new DefaultComboBoxModel(new String[]{"Security ", "Comfort", "Ambience", "Media", "Interior"}));
+      this.categorySrch.addActionListener(new 5(this));
+      this.catSrchbtn.setFont(new Font("Tahoma", 0, 14));
+      this.catSrchbtn.setText("Search By Category");
+      this.catSrchbtn.addActionListener(new 6(this));
+      GroupLayout detailsPanelLayout = new GroupLayout(this.detailsPanel);
+      this.detailsPanel.setLayout(detailsPanelLayout);
+      detailsPanelLayout.setHorizontalGroup(detailsPanelLayout.createParallelGroup(Alignment.LEADING).addGroup(detailsPanelLayout.createSequentialGroup().addGap(22, 22, 22).addGroup(detailsPanelLayout.createParallelGroup(Alignment.LEADING).addGroup(detailsPanelLayout.createSequentialGroup().addComponent(this.jLabel1, -2, 443, -2).addContainerGap(-1, 32767)).addGroup(detailsPanelLayout.createSequentialGroup().addGroup(detailsPanelLayout.createParallelGroup(Alignment.TRAILING).addGroup(detailsPanelLayout.createSequentialGroup().addGap(563, 563, 563).addComponent(this.categorySrch, -2, 139, -2).addGap(33, 33, 33).addComponent(this.catSrchbtn, -2, 223, -2).addPreferredGap(ComponentPlacement.RELATED, 128, 32767).addComponent(this.priceSrch, -2, 140, -2).addGap(27, 27, 27).addComponent(this.priceSrchbtn, -2, 148, -2)).addGroup(detailsPanelLayout.createSequentialGroup().addComponent(this.delItembtn, -2, 124, -2).addPreferredGap(ComponentPlacement.RELATED, -1, 32767).addComponent(this.delAllbtn, -2, 115, -2)).addComponent(this.jScrollPane1)).addGap(19, 19, 19)))));
+      detailsPanelLayout.setVerticalGroup(detailsPanelLayout.createParallelGroup(Alignment.LEADING).addGroup(detailsPanelLayout.createSequentialGroup().addComponent(this.jLabel1, -2, 42, -2).addGap(15, 15, 15).addGroup(detailsPanelLayout.createParallelGroup(Alignment.LEADING).addGroup(detailsPanelLayout.createSequentialGroup().addGroup(detailsPanelLayout.createParallelGroup(Alignment.BASELINE).addComponent(this.priceSrchbtn, -1, 43, 32767).addComponent(this.priceSrch, -2, 42, -2)).addGap(19, 19, 19)).addGroup(detailsPanelLayout.createSequentialGroup().addGroup(detailsPanelLayout.createParallelGroup(Alignment.BASELINE).addComponent(this.categorySrch, -2, 43, -2).addComponent(this.catSrchbtn, -2, 43, -2)).addPreferredGap(ComponentPlacement.RELATED, -1, 32767))).addComponent(this.jScrollPane1, -2, 379, -2).addGap(39, 39, 39).addGroup(detailsPanelLayout.createParallelGroup(Alignment.BASELINE).addComponent(this.delAllbtn, -2, 45, -2).addComponent(this.delItembtn, -2, 45, -2)).addGap(22, 22, 22)));
+      this.jTabbedPane.addTab("Car Accessories Details", this.detailsPanel);
+      this.formPanel.setBackground(new Color(0, 102, 102));
+      this.formPanel.setLayout(new AbsoluteLayout());
+      this.mainFormPanel.setBackground(new Color(0, 51, 51));
+      this.mainFormPanel.setForeground(new Color(255, 255, 255));
+      this.jLabel2.setFont(new Font("Tahoma", 1, 18));
+      this.jLabel2.setForeground(new Color(255, 255, 255));
+      this.jLabel2.setText("ADD DETAILS");
+      this.jLabel3.setFont(new Font("Tahoma", 0, 14));
+      this.jLabel3.setForeground(new Color(255, 255, 255));
+      this.jLabel3.setText("Accessories ID");
+      this.idtf.setFont(new Font("Tahoma", 0, 14));
+      this.idtf.addActionListener(new 7(this));
+      this.nametf.setFont(new Font("Tahoma", 0, 14));
+      this.jLabel4.setFont(new Font("Tahoma", 0, 14));
+      this.jLabel4.setForeground(new Color(255, 255, 255));
+      this.jLabel4.setText("Accessories Name");
+      this.jLabel5.setFont(new Font("Tahoma", 0, 14));
+      this.jLabel5.setForeground(new Color(255, 255, 255));
+      this.jLabel5.setText("Category");
+      this.category.setFont(new Font("Tahoma", 0, 12));
+      this.category.setModel(new DefaultComboBoxModel(new String[]{"Comfort", "Ambience", "Media", "Security ", "Interior"}));
+      this.jLabel6.setFont(new Font("Tahoma", 0, 14));
+      this.jLabel6.setForeground(new Color(255, 255, 255));
+      this.jLabel6.setText("Recommendation");
+      this.company.setFont(new Font("Tahoma", 0, 12));
+      this.company.setForeground(new Color(255, 255, 255));
+      this.company.setText("By Company");
+      this.company.addActionListener(new 8(this));
+      this.community.setFont(new Font("Tahoma", 0, 12));
+      this.community.setForeground(new Color(255, 255, 255));
+      this.community.setText("By Community");
+      this.community.addActionListener(new 9(this));
+      this.none.setFont(new Font("Tahoma", 0, 12));
+      this.none.setForeground(new Color(255, 255, 255));
+      this.none.setText("None");
+      this.none.addActionListener(new 10(this));
+      this.jLabel7.setFont(new Font("Tahoma", 0, 14));
+      this.jLabel7.setForeground(new Color(255, 255, 255));
+      this.jLabel7.setText("Range");
+      this.high.setFont(new Font("Tahoma", 0, 12));
+      this.high.setForeground(new Color(255, 255, 255));
+      this.high.setText("High");
+      this.high.addActionListener(new 11(this));
+      this.low.setFont(new Font("Tahoma", 0, 12));
+      this.low.setForeground(new Color(255, 255, 255));
+      this.low.setText("Low");
+      this.low.addActionListener(new 12(this));
+      this.medium.setFont(new Font("Tahoma", 0, 12));
+      this.medium.setForeground(new Color(255, 255, 255));
+      this.medium.setText("Medium");
+      this.medium.addActionListener(new 13(this));
+      this.jLabel8.setFont(new Font("Tahoma", 0, 14));
+      this.jLabel8.setForeground(new Color(255, 255, 255));
+      this.jLabel8.setText("Price");
+      this.pricetf.setFont(new Font("Tahoma", 0, 14));
+      this.addbtn.setFont(new Font("Tahoma", 0, 14));
+      this.addbtn.setText("Add");
+      this.addbtn.addActionListener(new 14(this));
+      this.clearbtn.setFont(new Font("Tahoma", 0, 14));
+      this.clearbtn.setText("Clear All");
+      this.clearbtn.addActionListener(new 15(this));
+      GroupLayout mainFormPanelLayout = new GroupLayout(this.mainFormPanel);
+      this.mainFormPanel.setLayout(mainFormPanelLayout);
+      mainFormPanelLayout.setHorizontalGroup(mainFormPanelLayout.createParallelGroup(Alignment.LEADING).addGroup(mainFormPanelLayout.createSequentialGroup().addContainerGap().addGroup(mainFormPanelLayout.createParallelGroup(Alignment.LEADING).addGroup(mainFormPanelLayout.createSequentialGroup().addComponent(this.jLabel6, -2, 144, -2).addGap(0, 0, 32767)).addGroup(mainFormPanelLayout.createSequentialGroup().addComponent(this.jLabel3, -2, 97, -2).addPreferredGap(ComponentPlacement.RELATED, -1, 32767).addComponent(this.idtf, -2, 163, -2)).addGroup(mainFormPanelLayout.createSequentialGroup().addComponent(this.addbtn, -2, 138, -2).addPreferredGap(ComponentPlacement.RELATED, -1, 32767).addComponent(this.clearbtn, -2, 166, -2)).addGroup(Alignment.TRAILING, mainFormPanelLayout.createSequentialGroup().addComponent(this.jLabel4, -2, 135, -2).addPreferredGap(ComponentPlacement.RELATED, -1, 32767).addComponent(this.nametf, -2, 163, -2)).addGroup(Alignment.TRAILING, mainFormPanelLayout.createSequentialGroup().addComponent(this.jLabel5, -2, 85, -2).addPreferredGap(ComponentPlacement.RELATED, -1, 32767).addComponent(this.category, -2, 163, -2)).addGroup(mainFormPanelLayout.createSequentialGroup().addGroup(mainFormPanelLayout.createParallelGroup(Alignment.LEADING).addGroup(mainFormPanelLayout.createSequentialGroup().addComponent(this.company, -2, 99, -2).addGap(45, 45, 45).addGroup(mainFormPanelLayout.createParallelGroup(Alignment.LEADING, false).addComponent(this.low, -1, -1, 32767).addComponent(this.community, -1, 127, 32767))).addComponent(this.high, -2, 99, -2).addComponent(this.jLabel7, -2, 119, -2)).addPreferredGap(ComponentPlacement.RELATED, 67, 32767).addGroup(mainFormPanelLayout.createParallelGroup(Alignment.LEADING, false).addComponent(this.none, -1, -1, 32767).addComponent(this.medium, -1, 122, 32767))).addGroup(mainFormPanelLayout.createSequentialGroup().addComponent(this.jLabel8, -2, 122, -2).addPreferredGap(ComponentPlacement.RELATED, -1, 32767).addComponent(this.pricetf, -2, 163, -2))).addContainerGap()).addGroup(mainFormPanelLayout.createSequentialGroup().addGap(168, 168, 168).addComponent(this.jLabel2, -2, 144, -2).addContainerGap(-1, 32767)));
+      mainFormPanelLayout.setVerticalGroup(mainFormPanelLayout.createParallelGroup(Alignment.LEADING).addGroup(mainFormPanelLayout.createSequentialGroup().addContainerGap().addComponent(this.jLabel2, -2, 37, -2).addGap(35, 35, 35).addGroup(mainFormPanelLayout.createParallelGroup(Alignment.BASELINE).addComponent(this.jLabel3, -2, 32, -2).addComponent(this.idtf, -2, 38, -2)).addGap(18, 18, 18).addGroup(mainFormPanelLayout.createParallelGroup(Alignment.LEADING).addComponent(this.nametf, Alignment.TRAILING, -2, 38, -2).addComponent(this.jLabel4, -2, 38, -2)).addPreferredGap(ComponentPlacement.UNRELATED).addGroup(mainFormPanelLayout.createParallelGroup(Alignment.LEADING).addComponent(this.jLabel5, -2, 31, -2).addComponent(this.category, -2, 41, -2)).addGap(18, 18, 18).addComponent(this.jLabel6, -2, 38, -2).addPreferredGap(ComponentPlacement.RELATED).addGroup(mainFormPanelLayout.createParallelGroup(Alignment.BASELINE).addComponent(this.company, -2, 38, -2).addComponent(this.community, -2, 38, -2).addComponent(this.none, -2, 38, -2)).addPreferredGap(ComponentPlacement.UNRELATED).addGroup(mainFormPanelLayout.createParallelGroup(Alignment.TRAILING).addGroup(mainFormPanelLayout.createSequentialGroup().addComponent(this.jLabel7, -2, 33, -2).addPreferredGap(ComponentPlacement.RELATED).addGroup(mainFormPanelLayout.createParallelGroup(Alignment.BASELINE).addComponent(this.high, -2, 38, -2).addComponent(this.low, -2, 38, -2).addComponent(this.medium, -2, 38, -2)).addPreferredGap(ComponentPlacement.UNRELATED).addComponent(this.jLabel8, -2, 42, -2)).addComponent(this.pricetf, -2, 37, -2)).addGap(18, 18, 18).addGroup(mainFormPanelLayout.createParallelGroup(Alignment.BASELINE).addComponent(this.addbtn, -2, 42, -2).addComponent(this.clearbtn, -2, 41, -2)).addContainerGap(89, 32767)));
+      this.formPanel.add(this.mainFormPanel, new AbsoluteConstraints(430, 0, 480, 600));
+      this.jTabbedPane.addTab("Car Accessoires Form", this.formPanel);
+      this.bodyPanel.add(this.jTabbedPane);
+      this.getContentPane().add(this.bodyPanel, new AbsoluteConstraints(0, 85, -1, -1));
+      this.titlePanel.setBackground(new Color(0, 102, 102));
+      this.titlePanel.setLayout(new GridBagLayout());
+      this.jLabel9.setFont(new Font("Times New Roman", 1, 24));
+      this.jLabel9.setForeground(new Color(255, 255, 255));
+      this.jLabel9.setText("CAR ACCESSORIES MANAGEMENT SYSTEM");
+      GridBagConstraints gridBagConstraints = new GridBagConstraints();
+      gridBagConstraints.gridx = 0;
+      gridBagConstraints.gridy = 0;
+      gridBagConstraints.ipadx = 38;
+      gridBagConstraints.anchor = 18;
+      gridBagConstraints.insets = new Insets(21, 292, 18, 253);
+      this.titlePanel.add(this.jLabel9, gridBagConstraints);
+      this.getContentPane().add(this.titlePanel, new AbsoluteConstraints(0, 10, 1440, 69));
+      this.jMenuBar.setEnabled(false);
+      this.menu.setText("File");
+      this.open.setAccelerator(KeyStroke.getKeyStroke(79, 2));
+      this.open.setSelected(true);
+      this.open.setText("Open");
+      this.open.addActionListener(new 16(this));
+      this.menu.add(this.open);
+      this.exit.setAccelerator(KeyStroke.getKeyStroke(69, 2));
+      this.exit.setSelected(true);
+      this.exit.setText("Exit");
+      this.exit.addActionListener(new 17(this));
+      this.menu.add(this.exit);
+      this.jMenuBar.add(this.menu);
+      this.help.setText("Help");
+      this.help.addActionListener(new 18(this));
+      this.helpmenu.setAccelerator(KeyStroke.getKeyStroke(72, 2));
+      this.helpmenu.setSelected(true);
+      this.helpmenu.setText("help");
+      this.helpmenu.addActionListener(new 19(this));
+      this.help.add(this.helpmenu);
+      this.jMenuBar.add(this.help);
+      this.setJMenuBar(this.jMenuBar);
+      this.pack();
+   }
+
+   private void openActionPerformed(ActionEvent evt) {
+      int returnValue = this.jFileChooser.showOpenDialog(this);
+      if (returnValue == 0) {
+         File file = this.jFileChooser.getSelectedFile();
+
+         try {
+            if (Desktop.isDesktopSupported()) {
+               try {
+                  File openFile = new File(file.getAbsolutePath());
+                  Desktop.getDesktop().open(openFile);
+               } catch (IOException var5) {
+                  JOptionPane.showMessageDialog(this, "Selected file cannot be opened. \nChosen File location: \n" + file.getAbsolutePath(), "Error!", -1);
+               }
+            }
+         } catch (HeadlessException var6) {
+            Toolkit.getDefaultToolkit().beep();
+            JOptionPane.showMessageDialog(this, "Problem accessing the file", "", 0);
+         }
+      } else {
+         Toolkit.getDefaultToolkit().beep();
+         JOptionPane.showMessageDialog(this, "Can't Open the file!\nFile access cancelled by user.", "", 0);
+      }
+
+   }
+
+   public boolean Idconfirm(int id) {
+      for(int i = 0; i < this.table.getModel().getRowCount(); ++i) {
+         if (String.valueOf(this.table.getModel().getValueAt(i, 0)).equals(this.idtf.getText())) {
+            return true;
+         }
+      }
+
+      return false;
+   }
+
+   private void helpActionPerformed(ActionEvent evt) {
+   }
+
+   private void helpmenuActionPerformed(ActionEvent evt) {
+      JFrame helpFrame = new JFrame();
+      helpFrame.setSize(500, 600);
+      helpFrame.setVisible(true);
+      helpFrame.setLocationRelativeTo((Component)null);
+      helpFrame.setDefaultCloseOperation(2);
+      this.jScrollPane1 = new JScrollPane();
+      JTextArea textArea = new JTextArea();
+      textArea.setEditable(false);
+      this.setDefaultCloseOperation(3);
+      helpFrame.setTitle("Help");
+      textArea.setColumns(20);
+      textArea.setRows(5);
+      textArea.setText("Car Accessories Management System\n------------------------------------------------\n This car accessories management system has menubar with:\n -File menu having open and exit option and \n -Help menu having help option.\n\nThe system body includes:\n -a form to enter details about accessories and add data in the record table and \n -a record details to store the added information. \n\n There are two search button at the top of record details table:\n -one searches accessories according to price \n -next searchs all the data with the selected category and is displayed. \n\n Likewise, there are various other functions and features that you can test and try yourself.");
+      this.jScrollPane1.setViewportView(textArea);
+      helpFrame.add(textArea);
+   }
+
+   private void exitActionPerformed(ActionEvent evt) {
+      this.dispose();
+   }
+
+   private void delAllbtnActionPerformed(ActionEvent evt) {
+      int yOrN = JOptionPane.showConfirmDialog((Component)null, "Do you really want to delete all the records?", "Delete Accessory", 2, 2);
+      if (yOrN == 0) {
+         for(int i = 0; i < this.table.getRowCount(); ++i) {
+            for(int j = 0; j < this.table.getColumnCount(); ++j) {
+               this.table.setValueAt("", i, j);
+            }
+         }
+
+         JOptionPane.showMessageDialog(this, "All Rows Cleared Successfully.", "Success!", 1);
+      }
+
+   }
+
+   private void delItembtnActionPerformed(ActionEvent evt) {
+      try {
+         int yOrN = JOptionPane.showConfirmDialog((Component)null, "Do you want to delete the item?", "Delete Accessory", 2, 2);
+         if (yOrN == 0) {
+            DefaultTableModel model = (DefaultTableModel)this.table.getModel();
+            int selectedRowIndex = this.table.getSelectedRow();
+            model.removeRow(selectedRowIndex);
+            JOptionPane.showMessageDialog(this, "Item deleted successfully !!", "Delete Accessory", 1);
+         }
+      } catch (ArrayIndexOutOfBoundsException var5) {
+         JOptionPane.showMessageDialog(this, "Please select the row to delete first!!", "Delete Accessory", 1);
+      }
+
+   }
+
+   private void priceSrchbtnActionPerformed(ActionEvent evt) {
+      int rows = this.table.getRowCount();
+      int searchIndex = 3;
+      String search = this.priceSrch.getText();
+      if (!"".equals(search) && rows != 0) {
+         int searchItem = Integer.parseInt(this.priceSrch.getText());
+         int[] data = new int[rows];
+
+         int searchResult;
+         for(searchResult = 0; searchResult < rows; ++searchResult) {
+            data[searchResult] = Integer.parseInt(this.table.getValueAt(searchResult, searchIndex).toString());
+         }
+
+         System.out.println(Arrays.toString(data));
+         searchResult = this.binarySearch(data, searchItem);
+         System.out.println(searchResult);
+         if (searchResult != -1) {
+            for(int i = 0; i < rows; ++i) {
+               if (Integer.parseInt(this.table.getValueAt(i, searchIndex).toString()) == searchResult) {
+                  int itemIndex = 1;
+                  String itemName = this.table.getValueAt(i, itemIndex).toString();
+                  JOptionPane.showMessageDialog(this, "Search Item Found\nPrice: " + searchItem + "\nItem: " + itemName, "Message", 1);
+                  break;
+               }
+            }
+         } else {
+            JOptionPane.showMessageDialog(this, "Search Item Not Found!", "Message", 2);
+         }
+      } else {
+         JOptionPane.showMessageDialog(this, "Enter the price value of the item to search!", "Message", 2);
+      }
+
+   }
+
+   private void clearbtnActionPerformed(ActionEvent evt) {
+      this.idtf.setText("");
+      this.nametf.setText("");
+      this.pricetf.setText("");
+      this.category.setSelectedIndex(0);
+      this.medium.setSelected(false);
+      this.low.setSelected(false);
+      this.high.setSelected(false);
+      this.company.setSelected(false);
+      this.community.setSelected(false);
+      this.none.setSelected(false);
+   }
+
+   private void addbtnActionPerformed(ActionEvent evt) {
+      int rowCount = this.table.getRowCount();
+
+      try {
+         this.acc_id = Integer.parseInt(this.idtf.getText());
+         this.acc_name = this.nametf.getText();
+         this.cost = Double.parseDouble(this.pricetf.getText());
+         if (!this.acc_name.equals("") && this.acc_id != 0 && this.cost != 0.0) {
+            if (!this.low.isSelected() && !this.medium.isSelected() && !this.high.isSelected()) {
+               JOptionPane.showMessageDialog(this.rootPane, "Please select the price range.");
+            } else {
+               String level = "";
+               if (this.high.isSelected()) {
+                  level = this.high.getText();
+               } else if (this.low.isSelected()) {
+                  level = this.low.getText();
+               } else if (this.medium.isSelected()) {
+                  level = this.medium.getText();
+               }
+
+               if (!this.company.isSelected() && !this.community.isSelected() && !this.none.isSelected()) {
+                  JOptionPane.showMessageDialog(this.rootPane, "Please select the recommendation status.");
+               } else {
+                  String recommendBy = "";
+                  if (this.company.isSelected()) {
+                     recommendBy = this.company.getText();
+                  } else if (this.community.isSelected()) {
+                     recommendBy = this.community.getText();
+                  } else if (this.none.isSelected()) {
+                     recommendBy = this.none.getText();
+                  }
+
+                  if (this.Idconfirm(this.acc_id)) {
+                     JOptionPane.showMessageDialog(this, "The id is already added. Please enter another id.");
+                  } else {
+                     String acc_category = this.category.getSelectedItem().toString();
+                     DefaultTableModel obj = (DefaultTableModel)this.table.getModel();
+                     this.table.setModel(obj);
+                     Object[] row = new Object[]{this.acc_id.toString(), this.acc_name, acc_category, this.cost, level, recommendBy.toString()};
+                     obj.addRow(row);
+                     JOptionPane.showMessageDialog(this.rootPane, "Records added successfully.");
+                  }
+               }
+            }
+         } else {
+            JOptionPane.showMessageDialog(this.rootPane, "Please fil the accessory name field.");
+         }
+      } catch (NumberFormatException var8) {
+         JOptionPane.showMessageDialog(this.rootPane, "Please fill all the fields.");
+      }
+
+   }
+
+   private void mediumActionPerformed(ActionEvent evt) {
+      this.high.setSelected(false);
+      this.low.setSelected(false);
+   }
+
+   private void lowActionPerformed(ActionEvent evt) {
+      this.medium.setSelected(false);
+      this.high.setSelected(false);
+   }
+
+   private void highActionPerformed(ActionEvent evt) {
+      this.medium.setSelected(false);
+      this.low.setSelected(false);
+   }
+
+   private void noneActionPerformed(ActionEvent evt) {
+      this.company.setSelected(false);
+      this.community.setSelected(false);
+   }
+
+   private void communityActionPerformed(ActionEvent evt) {
+      this.company.setSelected(false);
+      this.none.setSelected(false);
+   }
+
+   private void companyActionPerformed(ActionEvent evt) {
+      this.community.setSelected(false);
+      this.none.setSelected(false);
+   }
+
+   private void idtfActionPerformed(ActionEvent evt) {
+   }
+
+   private void categorySrchActionPerformed(ActionEvent evt) {
+   }
+
+   private void catSrchbtnActionPerformed(ActionEvent evt) {
+      String categoryItems = this.categorySrch.getSelectedItem().toString();
+      int searchIndex = 2;
+      int rows = this.table.getRowCount();
+      int no = 1;
+      String displayName = "";
+
+      for(int i = 0; i < rows; ++i) {
+         if (this.table.getValueAt(i, searchIndex).toString().equals(categoryItems)) {
+            int itemIndex = 1;
+            displayName = displayName + no + "." + (String)this.table.getValueAt(i, itemIndex) + "\n";
+            ++no;
+         }
+      }
+
+      if (!"".equals(displayName)) {
+         JOptionPane.showMessageDialog(this, displayName, no - 1 + " Items From " + categoryItems, 1);
+      } else {
+         JOptionPane.showMessageDialog(this, "No Items Related to Category: " + categoryItems, "Message", 1);
+      }
+
+   }
+
+   public static void main(String[] args) {
+      try {
+         UIManager.LookAndFeelInfo[] var1 = UIManager.getInstalledLookAndFeels();
+         int var2 = var1.length;
+
+         for(int var3 = 0; var3 < var2; ++var3) {
+            UIManager.LookAndFeelInfo info = var1[var3];
+            if ("Nimbus".equals(info.getName())) {
+               UIManager.setLookAndFeel(info.getClassName());
+               break;
+            }
+         }
+      } catch (ClassNotFoundException var5) {
+         Logger.getLogger(CAD_Info.class.getName()).log(Level.SEVERE, (String)null, var5);
+      } catch (InstantiationException var6) {
+         Logger.getLogger(CAD_Info.class.getName()).log(Level.SEVERE, (String)null, var6);
+      } catch (IllegalAccessException var7) {
+         Logger.getLogger(CAD_Info.class.getName()).log(Level.SEVERE, (String)null, var7);
+      } catch (UnsupportedLookAndFeelException var8) {
+         Logger.getLogger(CAD_Info.class.getName()).log(Level.SEVERE, (String)null, var8);
+      }
+
+      EventQueue.invokeLater(new 20());
+   }
+}
